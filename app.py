@@ -68,7 +68,7 @@ with st.sidebar:
     st.divider()
     st.header("⚙️ Управление")
     
-    if st.button("🔄 Переобучить модель", use_container_width=True):
+    if st.button("🔄 Переобучить модель", width='stretch'):
         st.code("python train_model.py", language="bash")
         st.info("Запустите эту команду в терминале для переобучения.")
     
@@ -121,7 +121,7 @@ with tab1:
             find_button = st.button(
                 "🔍 Найти аналоги",
                 type="primary",
-                use_container_width=True
+                width='stretch'
             )
     
     with col2:
@@ -226,7 +226,7 @@ with tab2:
             key="color_by"
         )
     
-    if st.button("🔄 Построить визуализацию", use_container_width=True, type="primary"):
+    if st.button("🔄 Построить визуализацию", width='stretch', type="primary"):
         with st.spinner(f"Строим {viz_method} визуализацию..."):
             # Выборка данных
             df_sample = df.sample(n=sample_size, random_state=42)
@@ -293,7 +293,7 @@ with tab2:
                 )
             )
             
-            st.plotly_chart(fig, use_container_width=True)
+            st.plotly_chart(fig, width='stretch')
             
             # Пояснение
             st.info(
@@ -314,7 +314,7 @@ with tab3:
             Популярные_бренды=('brand', lambda x: ', '.join(x.value_counts().head(3).index))
         ).round(1)
         
-        st.dataframe(cluster_stats, use_container_width=True)
+        st.dataframe(cluster_stats, width='stretch')
     
     # Поиск по базе
     st.markdown("### 🔍 Поиск по базе данных")
@@ -350,7 +350,7 @@ with tab3:
             'cluster': 'Кластер',
             'parsed_notes': 'Ноты (первые 10)'
         }),
-        use_container_width=True,
+        width='stretch',
         hide_index=True
     )
 
